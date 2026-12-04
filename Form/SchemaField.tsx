@@ -1,3 +1,4 @@
+import { Alert } from "@mui/material";
 import { getDefaultRegistry } from "@rjsf/core";
 import type { FieldProps } from "@rjsf/utils";
 
@@ -35,7 +36,7 @@ const withItemNumbers =
     ...(typeof items === "function" ? items(item, index, formContext) : items),
   });
 
-export const SchemaField = (props: FieldProps) => {
+const ExtendedSchemaField = (props: FieldProps) => {
   if (!DefaultSchemaField) {
     return null;
   }
@@ -94,4 +95,20 @@ export const SchemaField = (props: FieldProps) => {
   }
 
   return <DefaultSchemaField {...props} />;
+};
+
+export const SchemaField = (props: FieldProps) => {
+  const { alert } = props.schema;
+  if (typeof alert !== "string" || alert === "") {
+    return <ExtendedSchemaField {...props} />;
+  }
+
+  return (
+    <>
+      <ExtendedSchemaField {...props} />
+      <Alert severity="warning" sx={{ mt: 1 }}>
+        {alert}
+      </Alert>
+    </>
+  );
 };
