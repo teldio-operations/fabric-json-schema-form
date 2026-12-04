@@ -16,7 +16,9 @@ Two things tie it to Fabric:
 
 - It reads the Fabric schema extensions that `fabric-go` writes. The `control`
   keyword picks a widget. The value `queryable`, together with `accept`, renders
-  a picker. That picker lists the queryables other modules serve.
+  a picker. That picker lists the queryables other modules serve. The `alert`
+  keyword shows a warning alert under the field. Modules set it when a dynamic list
+  fails to refresh.
 - It calls the manager API on the same origin. It sets no base URL. The
   components only work on a page that the manager serves.
 
