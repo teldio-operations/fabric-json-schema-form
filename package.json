@@ -18,13 +18,15 @@
     "api.ts",
     "index.ts",
     "manager-api.d.ts",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "!**/*.test.ts"
   ],
   "scripts": {
     "check:tsc": "bun tsc --noEmit",
     "check:oxlint": "bun --bun oxlint",
     "check:oxfmt": "bun --bun oxfmt --check",
-    "check": "bun run check:tsc && bun run check:oxlint && bun run check:oxfmt"
+    "check": "bun run check:tsc && bun run check:oxlint && bun run check:oxfmt && bun run test",
+    "test": "bun test"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
